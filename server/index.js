@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import session from 'express-session';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import mysql from 'mysql2/promise';
 import multer from 'multer';
 import { fileTypeFromBuffer } from 'file-type';
@@ -731,7 +731,7 @@ app.get('/{*path}', (_request, response) => {
   response.sendFile(path.join(rootDirectory, 'dist', 'index.html'));
 });
 
-app.listen(port, '127.0.0.1', () => {
+app.listen(port, '0.0.0.0', () => {
   console.log(`Backoffice prêt sur http://localhost:${port}/admin`);
 });
 
