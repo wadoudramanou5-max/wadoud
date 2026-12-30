@@ -1,13 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ProjectArtwork } from './App.jsx';
-import project1 from './assets/projet.png';
-import project2 from './assets/blog.png';
 import './Admin.css';
-
-const projectImageFallbacks = {
-  'Beauty-shop': project1,
-  BlogSphere: project2,
-};
 
 const emptyProject = {
   name: '',
@@ -16,7 +8,6 @@ const emptyProject = {
   link: '',
   image: '',
   type: '',
-  art: '',
 };
 
 const emptyService = {
@@ -216,7 +207,6 @@ function Admin() {
       link: project.link || '',
       image: project.image || '',
       type: project.type || '',
-      art: project.art || '',
     });
     setError('');
     setNotice('');
@@ -498,11 +488,9 @@ function Admin() {
                       aria-label={`Afficher les détails de ${project.name}`}
                     >
                       <span className="admin-project-thumbnail">
-                        {project.image || projectImageFallbacks[project.name]
-                          ? <img src={project.image || projectImageFallbacks[project.name]} alt="" />
-                          : project.art
-                            ? <span className="admin-art-preview"><ProjectArtwork type={project.art} /></span>
-                            : <span className="admin-item-placeholder"><i className="bi bi-window" /></span>}
+                        {project.image
+                          ? <img src={project.image} alt="" />
+                          : <span className="admin-item-placeholder"><i className="bi bi-image" /></span>}
                       </span>
                       <span className="admin-project-card-copy">
                         <strong>{project.name}</strong>
@@ -665,11 +653,9 @@ function Admin() {
               <i className="bi bi-x-lg" />
             </button>
             <div className="admin-project-modal-media">
-              {selectedProject.image || projectImageFallbacks[selectedProject.name]
-                ? <img src={selectedProject.image || projectImageFallbacks[selectedProject.name]} alt={selectedProject.name} />
-                : selectedProject.art
-                  ? <span className="admin-art-preview"><ProjectArtwork type={selectedProject.art} /></span>
-                  : <div className="admin-item-placeholder"><i className="bi bi-window" /></div>}
+              {selectedProject.image
+                ? <img src={selectedProject.image} alt={selectedProject.name} />
+                : <div className="admin-item-placeholder"><i className="bi bi-image" /></div>}
             </div>
             <div className="admin-project-modal-content">
               <span className="admin-eyebrow">{selectedProject.type || 'PROJET'} · {selectedProject.category}</span>
@@ -711,18 +697,10 @@ function Admin() {
               <label>Description<textarea rows="5" value={projectDraft.description} onChange={(event) => setProjectDraft({ ...projectDraft, description: event.target.value })} required /></label>
               <label>Lien du projet<input type="url" value={projectDraft.link} onChange={(event) => setProjectDraft({ ...projectDraft, link: event.target.value })} placeholder="https://" /></label>
               <label>Image du projet
-                <input type="url" value={projectDraft.image} onChange={(event) => setProjectDraft({ ...projectDraft, image: event.target.value })} placeholder="URL d’image ou importer ci-dessous" />
                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => uploadImage(event.target.files?.[0], (url) => setProjectDraft((current) => ({ ...current, image: url })))} />
+                {projectDraft.image && <img className="admin-project-upload-preview" src={projectDraft.image} alt="Aperçu de l’image du projet" />}
               </label>
               <label>Badge (facultatif)<input value={projectDraft.type} onChange={(event) => setProjectDraft({ ...projectDraft, type: event.target.value })} placeholder="Ex. Concept fictif" /></label>
-              <label>Aperçu illustré si aucune image
-                <select value={projectDraft.art} onChange={(event) => setProjectDraft({ ...projectDraft, art: event.target.value })}>
-                  <option value="">Aucun</option>
-                  <option value="dashboard">Tableau de bord</option>
-                  <option value="mobile">Application mobile</option>
-                  <option value="identity">Identité visuelle</option>
-                </select>
-              </label>
               <div className="admin-form-actions">
                 <button className="admin-primary-button" type="submit" disabled={busy}>{busy ? 'Enregistrement…' : editingProject ? 'Enregistrer les modifications' : 'Ajouter le projet'}</button>
                 <button className="admin-secondary-button" type="button" onClick={cancelProjectForm} disabled={busy}>Annuler</button>

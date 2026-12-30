@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import hero from './assets/jj.jpeg';
-import project1 from './assets/projet.png';
-import project2 from './assets/blog.png';
 import './App.css';
 
 const technologies = [
@@ -30,14 +28,12 @@ const projects = [
     name: 'Beauty-shop',
     category: 'Boutique en ligne',
     description: "Beauty Shop — Boutique en ligne conçue pour aider un petit commerce de cosmétiques à exister sur le web et à toucher des clients au-delà de sa boutique physique. Elle résout le problème du manque de visibilité et de la difficulté de contact pour les petits vendeurs, en offrant une vitrine simple où les clients peuvent découvrir les produits et commander directement, sans démarche compliquée.",
-    image: project1,
     link: 'https://beauty-shop-mauve.vercel.app'
   },
   {
     name: 'BlogSphere',
     category: 'Blog communautaire',
     description: "BlogSphere — Plateforme de blog en ligne qui répond au besoin de partager facilement des idées et des connaissances avec une communauté, sans avoir à gérer soi-même un site complexe. Elle permet à n'importe quel utilisateur de créer un compte, de rédiger et publier ses propres articles, et de s'interagir avec d'autres blogueurs — offrant ainsi un espace d'expression accessible à tous, du débutant au blogueur confirmé.",
-    image: project2,
     link: 'https://blog-a0yr.onrender.com/'
   },
   {
@@ -45,21 +41,18 @@ const projects = [
     type: 'Concept fictif',
     category: 'Application web',
     description: "Concept fictif de tableau de bord pour aider une petite équipe à suivre ses tâches, ses clients et ses indicateurs au même endroit.",
-    art: 'dashboard',
   },
   {
     name: 'MoveCare',
     type: 'Concept fictif',
     category: 'Application mobile',
     description: "Concept fictif d'application mobile pour réserver des séances, suivre ses rendez-vous et échanger avec un professionnel.",
-    art: 'mobile',
   },
   {
     name: 'Naya Studio',
     type: 'Concept fictif',
     category: 'Identité visuelle',
     description: "Concept fictif d'identité visuelle et de vitrine web pour une marque créative qui souhaite présenter ses services avec élégance.",
-    art: 'identity',
   },
 ];
 
@@ -194,10 +187,7 @@ function App() {
           skills: data.skills,
           services: Array.isArray(data.services) ? data.services : initialContent.services,
           testimonials: Array.isArray(data.testimonials) ? data.testimonials : [],
-          projects: data.projects.map((project) => ({
-            ...project,
-            image: project.image || projects.find((fallback) => fallback.name === project.name)?.image || '',
-          })),
+          projects: data.projects,
         });
       })
       .catch((error) => console.error('Contenu du portfolio indisponible :', error));
@@ -289,7 +279,7 @@ function App() {
   };
 
   useEffect(() => {
-    const imagesToPreload = [hero, project1, project2];
+    const imagesToPreload = [hero];
     const totalSteps = imagesToPreload.length + 2;
     let completed = 0;
     const updateProgress = () => {
@@ -704,7 +694,9 @@ function App() {
               {content.projects.map((project, index) => (
                 <article className="project-card" key={project.id} data-reveal>
                   <div className="project-media">
-                    {project.image ? <img src={project.image} alt={project.name} /> : <ProjectArtwork type={project.art} />}
+                    {project.image
+                      ? <img src={project.image} alt={project.name} />
+                      : <div className="project-empty-media" aria-label="Aucune image ajoutée"><i className="bi bi-image" /></div>}
                     {project.type && <span className="project-badge">{project.type}</span>}
                   </div>
                   <div className="project-body">
