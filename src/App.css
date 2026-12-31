@@ -56,12 +56,17 @@ body::before {
 .loader-screen.fade-out { opacity: 0; }
 .loader-content { width: min(300px, 80vw); text-align: center; }
 .loader-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
   font-family: var(--font-display);
   font-size: 2rem; font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 1.75rem;
 }
-.loader-logo span { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.loader-logo > img { width: 42px; height: 42px; object-fit: contain; }
+.loader-wordmark > span { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .loader-bar {
   height: 3px; background: var(--surface-hover);
   border-radius: 99px; overflow: hidden;

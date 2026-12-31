@@ -9,7 +9,7 @@ import { rateLimit } from 'express-rate-limit';
 import mysql from 'mysql2/promise';
 import multer from 'multer';
 import { fileTypeFromBuffer } from 'file-type';
-import { initialProjects, initialServices, initialSettings, initialSkills } from './seed.js';
+import { initialServices, initialSettings, initialSkills } from './seed.js';
 
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const uploadDirectory = path.join(rootDirectory, 'uploads');
@@ -118,27 +118,6 @@ if (serviceCount.count === 0) {
     await pool.execute(
       'INSERT INTO services (name, description, icon, sort_order) VALUES (?, ?, ?, ?)',
       [service.name, service.description, service.icon, index],
-    );
-  }
-}
-
-const [[projectCount]] = await pool.query('SELECT COUNT(*) AS count FROM projects');
-if (projectCount.count === 0) {
-  for (const [index, project] of initialProjects.entries()) {
-    await pool.execute(
-      `INSERT INTO projects
-        (slug, name, category, description, project_url, type_label, art, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        project.slug,
-        project.name,
-        project.category,
-        project.description,
-        project.projectUrl || null,
-        project.type || null,
-        project.art || null,
-        index,
-      ],
     );
   }
 }

@@ -23,39 +23,6 @@ const services = [
   { name: 'SEO', description: 'Optimisation pour les moteurs de recherche.' },
 ];
 
-const projects = [
-  {
-    name: 'Beauty-shop',
-    category: 'Boutique en ligne',
-    description: "Beauty Shop — Boutique en ligne conçue pour aider un petit commerce de cosmétiques à exister sur le web et à toucher des clients au-delà de sa boutique physique. Elle résout le problème du manque de visibilité et de la difficulté de contact pour les petits vendeurs, en offrant une vitrine simple où les clients peuvent découvrir les produits et commander directement, sans démarche compliquée.",
-    link: 'https://beauty-shop-mauve.vercel.app'
-  },
-  {
-    name: 'BlogSphere',
-    category: 'Blog communautaire',
-    description: "BlogSphere — Plateforme de blog en ligne qui répond au besoin de partager facilement des idées et des connaissances avec une communauté, sans avoir à gérer soi-même un site complexe. Elle permet à n'importe quel utilisateur de créer un compte, de rédiger et publier ses propres articles, et de s'interagir avec d'autres blogueurs — offrant ainsi un espace d'expression accessible à tous, du débutant au blogueur confirmé.",
-    link: 'https://blog-a0yr.onrender.com/'
-  },
-  {
-    name: 'FlowDesk',
-    type: 'Concept fictif',
-    category: 'Application web',
-    description: "Concept fictif de tableau de bord pour aider une petite équipe à suivre ses tâches, ses clients et ses indicateurs au même endroit.",
-  },
-  {
-    name: 'MoveCare',
-    type: 'Concept fictif',
-    category: 'Application mobile',
-    description: "Concept fictif d'application mobile pour réserver des séances, suivre ses rendez-vous et échanger avec un professionnel.",
-  },
-  {
-    name: 'Naya Studio',
-    type: 'Concept fictif',
-    category: 'Identité visuelle',
-    description: "Concept fictif d'identité visuelle et de vitrine web pour une marque créative qui souhaite présenter ses services avec élégance.",
-  },
-];
-
 const initialContent = {
   settings: { logoText: 'Wadoud', logoSuffix: '.Dev', logoImage: '', heroImage: '' },
   skills: technologies.map((skill, index) => ({ ...skill, id: `initial-${index}`, sortOrder: index })),
@@ -66,12 +33,7 @@ const initialContent = {
     id: `initial-${index}`,
     sortOrder: index,
   })),
-  projects: projects.map((project, index) => ({
-    ...project,
-    id: `initial-${index}`,
-    slug: project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    sortOrder: index,
-  })),
+  projects: [],
 };
 
 function Logo({ settings }) {
@@ -363,7 +325,10 @@ function App() {
     return (
       <div className={`loader-screen ${fadeOut ? 'fade-out' : ''}`}>
         <div className="loader-content">
-          <div className="loader-logo">Wadoud<span>.Dev</span></div>
+          <div className="loader-logo">
+            <img src="/favicon-final.svg" alt="" />
+            <span className="loader-wordmark">Wadoud<span>.Dev</span></span>
+          </div>
           <div className="loader-bar"><div className="loader-bar-fill" style={{ width: `${progress}%` }} /></div>
           <div className="loader-percent">{Math.round(progress)}%</div>
         </div>
