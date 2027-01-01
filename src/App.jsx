@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import hero from './assets/jj.jpeg';
+import beautyShop from './assets/projet.png';
 import './App.css';
 
 const technologies = [
@@ -35,6 +36,16 @@ const initialContent = {
   })),
   projects: [],
 };
+
+initialContent.projects = [{
+  id: 'portfolio-beaute-shop',
+  name: 'Beaut\u00e9 Shop',
+  category: 'Boutique en ligne',
+  description: 'Une boutique de soins avec catalogue produits et un parcours de commande simple.',
+  image: beautyShop,
+  link: '',
+  type: 'E-commerce',
+}];
 
 function Logo({ settings }) {
   if (settings.logoImage) {
@@ -149,7 +160,7 @@ function App() {
           skills: data.skills,
           services: Array.isArray(data.services) ? data.services : initialContent.services,
           testimonials: Array.isArray(data.testimonials) ? data.testimonials : [],
-          projects: data.projects,
+          projects: Array.isArray(data.projects) && data.projects.length ? data.projects : initialContent.projects,
         });
       })
       .catch((error) => console.error('Contenu du portfolio indisponible :', error));
@@ -418,9 +429,8 @@ function App() {
           <div className={`collapse navbar-collapse ${menuOpen ? 'show' : ''}`}>
             <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
               <li className="nav-item"><a className="nav-link" href="#accueil" onClick={() => setMenuOpen(false)}>Accueil</a></li>
-              <li className="nav-item"><a className="nav-link" href="#competences" onClick={() => setMenuOpen(false)}>Compétences</a></li>
-              <li className="nav-item"><a className="nav-link" href="#services" onClick={() => setMenuOpen(false)}>Services</a></li>
               <li className="nav-item"><a className="nav-link" href="#projets" onClick={() => setMenuOpen(false)}>Projets</a></li>
+              <li className="nav-item"><a className="nav-link" href="#apropos" onClick={() => setMenuOpen(false)}>À propos</a></li>
               <li className="nav-item ms-lg-3"><a className="btn btn-premium" href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
             </ul>
           </div>
@@ -429,35 +439,39 @@ function App() {
 
       {/* HERO */}
       <section id="accueil" className="hero-section">
-        <div className="hero-backdrop" aria-hidden="true"><img src={content.settings.heroImage || hero} alt="" /></div>
         <div className="container position-relative">
-          <div className="row align-items-center min-vh-100 hero-row">
-            <div className="col-lg-7">
-              <h1 className="hero-title mb-4" data-reveal>
-                Développeur<br />
-                <span className="gradient-text">fullstack</span>
-              </h1>
-              <p className="hero-lead mb-3" data-reveal>
-                Je conçois des applications <em>web</em> élégantes et fonctionnelles pour lancer votre entreprise.
-              </p>
-              <p className="hero-sub mb-5" data-reveal>
-                Développeur fullstack passionné par la création d'expériences numériques exceptionnelles.
-              </p>
-              <div className="d-flex flex-wrap gap-3" data-reveal>
-                <a href="#projets" className="btn btn-premium btn-lg">
-                  Voir mes projets <i className="bi bi-arrow-down-right ms-2" />
-                </a>
-                <a href="#contact" className="btn btn-ghost btn-lg">
-                  Me contacter
-                </a>
-              </div>
+          <div className="hero-content" data-reveal>
+            <div className="hero-nameplate">
+              <img src={content.settings.heroImage || hero} alt="Portrait de Wadoud" />
+              <span>Portfolio personnel · Wadoud</span>
             </div>
-            <div className="col-lg-5 hero-portrait-column" data-reveal>
-              <div className="hero-portrait">
-                <img src={content.settings.heroImage || hero} alt="Portrait de Wadoud, développeur fullstack" />
-                <span>Wadoud · Développeur fullstack</span>
-              </div>
+            <h1 className="hero-title">
+              DÉVELOPPEUR<br />WEB <span className="hero-italic">& mobile</span>
+            </h1>
+            <p className="hero-lead">Je conçois des sites et applications utiles, soignés et accessibles.</p>
+            <p className="hero-sub">Du premier croquis à la mise en ligne, je transforme les idées en expériences numériques.</p>
+            <div className="hero-actions">
+              <a href="#contact" className="btn btn-premium">Parlons de votre projet <i className="bi bi-arrow-up-right ms-2" /></a>
+              <a href="#projets" className="hero-text-link">Explorer mes projets <i className="bi bi-arrow-down-right ms-1" /></a>
             </div>
+          </div>
+          <a className="hero-scroll" href="#projets"><span>Défiler pour découvrir</span><i className="bi bi-arrow-down" /></a>
+        </div>
+      </section>
+
+      <section id="apropos" className="about-section section-pad">
+        <div className="container about-layout">
+          <div className="about-portrait-column" data-reveal>
+            <span className="section-label">À propos</span>
+            <div className="about-portrait">
+              <img src={content.settings.heroImage || hero} alt="Portrait de Wadoud" />
+              <span>Wadoud</span>
+            </div>
+          </div>
+          <div data-reveal>
+            <h2 className="section-title">Salut, moi c’est Wadoud.<br /><span>Je donne vie aux idées sur le web.</span></h2>
+            <p className="about-copy">Je crée des applications web et mobiles, des boutiques en ligne et des interfaces claires. Mon travail réunit développement, design d’interface et outils modernes pour répondre à des besoins concrets.</p>
+            <a href="#contact" className="hero-text-link">Travaillons ensemble <i className="bi bi-arrow-up-right ms-1" /></a>
           </div>
         </div>
       </section>
@@ -503,12 +517,59 @@ function App() {
         </div>
       </section>
 
+      {/* PROJETS */}
+      <section id="projets" className="section-pad">
+        <div className="container">
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+            <div>
+              <span className="section-label" data-reveal>Portfolio sélectionné</span>
+              <h2 className="section-title mb-0" data-reveal>Réalisations & concepts</h2>
+            </div>
+            <div className="d-flex gap-2" data-reveal>
+              <button className="btn btn-ghost btn-icon" onClick={() => navigateProject(-1)} aria-label="Précédent">
+                <i className="bi bi-arrow-left" />
+              </button>
+              <button className="btn btn-ghost btn-icon" onClick={() => navigateProject(1)} aria-label="Suivant">
+                <i className="bi bi-arrow-right" />
+              </button>
+            </div>
+          </div>
+
+          <div className="project-viewport" ref={projectViewportRef} tabIndex="0">
+            <div className="project-track" ref={projectsTrackRef}>
+              {content.projects.map((project, index) => (
+                <article className="project-card" key={project.id} data-reveal>
+                  <div className="project-media">
+                    {project.image
+                      ? <img src={project.image} alt={project.name} />
+                      : <div className="project-empty-media" aria-label="Aucune image ajoutée"><i className="bi bi-image" /></div>}
+                    {project.type && <span className="project-badge">{project.type}</span>}
+                  </div>
+                  <div className="project-body">
+                    <span className="project-cat">{String(index + 1).padStart(2, '0')} — {project.category}</span>
+                    <h3>{project.name}</h3>
+                    <p>{project.description}</p>
+                    {project.link ? (
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link">
+                        Voir le projet <i className="bi bi-arrow-up-right" />
+                      </a>
+                    ) : (
+                      <span className="project-link disabled">Aperçu visuel</span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* TÉMOIGNAGES */}
       <section id="temoignages" className="section-pad">
         <div className="container">
           <div className="text-center mb-5">
-            <span className="section-label" data-reveal>Ils m'ont fait confiance</span>
-            <h2 className="section-title" data-reveal>Ce qu'ils disent de moi</h2>
+            <span className="section-label" data-reveal>Témoignages</span>
+            <h2 className="section-title" data-reveal>Retours d’expérience</h2>
           </div>
           <div className="row g-4">
             {content.testimonials.map((t) => (
@@ -524,6 +585,9 @@ function App() {
               </div>
             ))}
           </div>
+          {content.testimonials.length === 0 && (
+            <p className="testimonial-empty">Les témoignages publiés apparaîtront ici.</p>
+          )}
           <div className="testimonial-submit-wrap">
             <div className="testimonial-submit-heading">
               <span className="section-label">Votre expérience</span>
@@ -636,53 +700,6 @@ function App() {
         </div>
       </section>
 
-      {/* PROJETS */}
-      <section id="projets" className="section-pad">
-        <div className="container">
-          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
-            <div>
-              <span className="section-label" data-reveal>Portfolio sélectionné</span>
-              <h2 className="section-title mb-0" data-reveal>Réalisations & concepts</h2>
-            </div>
-            <div className="d-flex gap-2" data-reveal>
-              <button className="btn btn-ghost btn-icon" onClick={() => navigateProject(-1)} aria-label="Précédent">
-                <i className="bi bi-arrow-left" />
-              </button>
-              <button className="btn btn-ghost btn-icon" onClick={() => navigateProject(1)} aria-label="Suivant">
-                <i className="bi bi-arrow-right" />
-              </button>
-            </div>
-          </div>
-
-          <div className="project-viewport" ref={projectViewportRef} tabIndex="0">
-            <div className="project-track" ref={projectsTrackRef}>
-              {content.projects.map((project, index) => (
-                <article className="project-card" key={project.id} data-reveal>
-                  <div className="project-media">
-                    {project.image
-                      ? <img src={project.image} alt={project.name} />
-                      : <div className="project-empty-media" aria-label="Aucune image ajoutée"><i className="bi bi-image" /></div>}
-                    {project.type && <span className="project-badge">{project.type}</span>}
-                  </div>
-                  <div className="project-body">
-                    <span className="project-cat">{String(index + 1).padStart(2, '0')} — {project.category}</span>
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-                    {project.link ? (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link">
-                        Voir le projet <i className="bi bi-arrow-up-right" />
-                      </a>
-                    ) : (
-                      <span className="project-link disabled">Présentation de concept</span>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CONTACT */}
       <section id="contact" className="section-pad">
         <div className="container">
@@ -739,7 +756,7 @@ function App() {
       <footer className="footer-premium">
         <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
           <span className="logo"><Logo settings={content.settings} /></span>
-          <p className="mb-0">© 2024 Wadoud.Dev — Tous droits réservés.</p>
+          <p className="mb-0">© {new Date().getFullYear()} Wadoud.Dev — Tous droits réservés.</p>
         </div>
       </footer>
     </>

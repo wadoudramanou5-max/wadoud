@@ -1000,3 +1000,46 @@
 .admin-status-badge--rejected { background: var(--danger-bg); color: var(--danger); }
 .admin-item-actions button:disabled { opacity: 0.5; cursor: wait; }
 .admin-empty-state { margin: 1.5rem 0 0; color: var(--text-muted); }
+/* Shared visual language with the public portfolio */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-hover: #f0f1eb;
+  --border: rgba(24, 25, 22, 0.09);
+  --border-strong: rgba(24, 25, 22, 0.2);
+  --text: #171815;
+  --text-muted: #6d6f67;
+  --text-dim: #96988e;
+  --accent: #171815;
+  --accent-hover: #30312c;
+  --accent-soft: #eeefe9;
+  --shadow-sm: 0 1px 2px rgba(23, 23, 20, 0.04);
+  --shadow-md: 0 8px 24px rgba(23, 23, 20, 0.05);
+  --shadow-lg: 0 24px 60px -12px rgba(23, 23, 20, 0.14);
+}
+.admin-login, .admin-shell { background: var(--bg); }
+.admin-topbar { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px); }
+.admin-sidebar { background: #f1f2ed; }
+.admin-sidebar button.is-active { background: #171815; color: #fff; }
+.admin-sidebar button.is-active::before { background: #171815; }
+.admin-primary-button { background: #171815; }
+.admin-primary-button:hover:not(:disabled) { background: #30312c; }
+.admin-secondary-button:hover:not(:disabled) { border-color: #171815; }
+.admin-card, .admin-login-card {
+  background: #fff;
+  border-color: rgba(24, 25, 22, 0.09);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(23, 23, 20, 0.035);
+}
+.admin-project-card:hover, .admin-project-card:focus-visible {
+  border-color: #171815;
+  box-shadow: 0 8px 20px rgba(23, 23, 20, 0.1);
+}
+.admin-item-actions button:hover { background: #eeefe9; color: #171815; }
+.admin-service-icon { background: #eeefe9; color: #171815; }
+.admin-login-card input:focus, .admin-form input:focus,
+.admin-form textarea:focus, .admin-form select:focus {
+  border-color: #171815;
+  box-shadow: 0 0 0 3px rgba(23, 24, 21, 0.1);
+}
