@@ -124,12 +124,392 @@ function getChatReply(message) {
   return 'Je peux répondre aux questions sur les services, les tarifs, les délais et les projets de Wadoud. Essaie une des questions proposées, ou contacte-le directement sur WhatsApp.';
 }
 
+const showcaseStyles = `
+:root {
+  --sc-bg: #f4f4f2;
+  --sc-fg: #0b0b0b;
+  --sc-muted: #6b6b6b;
+  --sc-accent: #1f8a4c;
+  --sc-card: #ffffff;
+  --sc-line: rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="dark"] {
+  --sc-bg: #0b0b0b;
+  --sc-fg: #f4f4f2;
+  --sc-muted: #9a9a9a;
+  --sc-card: #161616;
+  --sc-line: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background: var(--sc-bg);
+  color: var(--sc-fg);
+  transition: background 0.3s, color 0.3s;
+}
+
+section[id] { scroll-margin-top: 100px; }
+
+/* Barre de navigation flottante */
+.floating-nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  background: var(--sc-card);
+  border: 1px solid var(--sc-line);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+}
+
+.floating-brand {
+  font-weight: 700;
+  color: var(--sc-fg);
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+.floating-brand span { color: var(--sc-accent); }
+
+.floating-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.floating-links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--sc-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.floating-links a:hover {
+  color: var(--sc-fg);
+  background: var(--sc-line);
+}
+
+.floating-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.floating-icon {
+  color: var(--sc-muted);
+  padding: 6px;
+  font-size: 1.05rem;
+}
+
+.theme-toggle {
+  border: 1px solid var(--sc-line);
+  background: transparent;
+  color: var(--sc-fg);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.floating-cv {
+  background: var(--sc-fg);
+  color: var(--sc-bg);
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .floating-links { display: none; }
+  .floating-brand { margin-right: 0; }
+}
+
+/* Hero */
+.showcase-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 20px 60px;
+}
+
+.showcase-title {
+  font-size: clamp(4rem, 16vw, 12rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--sc-fg);
+}
+
+.showcase-tagline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 12px 0 8px;
+  color: var(--sc-fg);
+}
+
+.showcase-sub {
+  color: var(--sc-muted);
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+.showcase-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-dark-pill,
+.btn-light-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-dark-pill {
+  background: var(--sc-fg);
+  color: var(--sc-bg);
+}
+
+.btn-light-pill {
+  background: var(--sc-card);
+  color: var(--sc-fg);
+  border: 1px solid var(--sc-line);
+}
+
+/* Projets */
+.showcase-projects { padding: 40px 0 100px; }
+
+.showcase-projects-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 0 clamp(20px, 5vw, 80px) 28px;
+}
+
+.showcase-h2 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin: 0;
+  color: var(--sc-fg);
+}
+
+.showcase-projects-head p {
+  color: var(--sc-muted);
+  margin: 4px 0 0;
+}
+
+.showcase-controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--sc-line);
+  background: var(--sc-card);
+  color: var(--sc-fg);
+  margin-left: 8px;
+}
+
+.showcase-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 clamp(20px, 5vw, 80px);
+}
+
+.showcase-viewport::-webkit-scrollbar { display: none; }
+
+.showcase-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+}
+
+.showcase-card {
+  width: min(520px, 80vw);
+  scroll-snap-align: start;
+}
+
+.showcase-card-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--sc-card);
+  border: 1px solid var(--sc-line);
+}
+
+.showcase-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.showcase-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--sc-muted);
+  font-size: 2rem;
+}
+
+.showcase-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.showcase-card-meta h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--sc-fg);
+}
+
+.showcase-card-meta a {
+  color: var(--sc-fg);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.showcase-muted {
+  color: var(--sc-muted);
+  font-size: 0.9rem;
+}
+
+.showcase-card p {
+  color: var(--sc-muted);
+  font-size: 0.95rem;
+  margin: 6px 0 0;
+}
+
+/* Pied de page */
+.showcase-footer {
+  border-top: 1px solid var(--sc-line);
+  padding: 40px clamp(20px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: var(--sc-card);
+}
+
+.showcase-footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.showcase-footer-links a,
+.showcase-footer-icons a {
+  color: var(--sc-muted);
+  text-decoration: none;
+}
+
+.showcase-footer-icons {
+  display: flex;
+  gap: 16px;
+  font-size: 1.2rem;
+}
+
+.showcase-footer p {
+  color: var(--sc-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.typewriter-caret {
+  font-style: normal;
+  margin-left: 2px;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+`;
+
+const heroPhrases = ['développeur fullstack', 'curieux par nature'];
+
+function TypewriterLoop({ phrases }) {
+  const [text, setText] = useState('');
+  const [index, setIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = phrases[index];
+    let delay;
+    if (!deleting) {
+      if (text === current) {
+        delay = 1800;
+      } else {
+        delay = 90;
+      }
+    } else if (text === '') {
+      delay = 400;
+    } else {
+      delay = 45;
+    }
+
+    const timer = setTimeout(() => {
+      if (!deleting) {
+        if (text === current) {
+          setDeleting(true);
+        } else {
+          setText(current.slice(0, text.length + 1));
+        }
+      } else if (text !== '') {
+        setText(text.slice(0, -1));
+      } else {
+        setDeleting(false);
+        setIndex((i) => (i + 1) % phrases.length);
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [text, deleting, index, phrases]);
+
+  return (
+    <span className="typewriter" aria-label={phrases[index]}>
+      {text}
+      <span className="typewriter-caret" aria-hidden="true">|</span>
+    </span>
+  );
+}
+
 function App() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [fadeOut, setFadeOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState('light');
   const [chatOpen, setChatOpen] = useState(false);
   const [chatMode, setChatMode] = useState(null);
   const [chatInput, setChatInput] = useState('');
@@ -145,6 +525,10 @@ function App() {
   const projectsTrackRef = useRef(null);
   const projectViewportRef = useRef(null);
   const testimonialNameRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     let active = true;
@@ -290,12 +674,6 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
     if (loading) return;
     const elements = document.querySelectorAll('[data-reveal]');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -349,6 +727,7 @@ function App() {
 
   return (
     <>
+      <style>{showcaseStyles}</style>
       <div className="chat-widget" aria-live="polite">
         {chatOpen && (
           <div className={`chat-panel chat-panel--${chatMode || 'choice'}`} role="dialog" aria-label="Contacter Wadoud">
@@ -420,42 +799,32 @@ function App() {
         </button>
       </div>
 
-      <nav className={`navbar navbar-expand-lg fixed-top ${scrolled ? 'navbar-scrolled' : ''}`}>
-        <div className="container-fluid px-4 px-lg-5">
-          <a className="navbar-brand logo" href="#accueil"><Logo settings={content.settings} /></a>
-          <button className="navbar-toggler border-0 shadow-none" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
-            <i className={`bi ${menuOpen ? 'bi-x-lg' : 'bi-list'} fs-3`} />
+      <nav className="floating-nav" aria-label="Navigation principale">
+        <a className="floating-brand logo" href="#accueil"><Logo settings={content.settings} /></a>
+        <ul className="floating-links">
+          <li><a href="#accueil"><i className="bi bi-house" /> Accueil</a></li>
+          <li><a href="#projets"><i className="bi bi-grid" /> Projets</a></li>
+          <li><a href="#apropos"><i className="bi bi-person" /> À propos</a></li>
+        </ul>
+        <div className="floating-actions">
+          <a className="floating-icon" href="mailto:wadoudramanou5@gmail.com" aria-label="E-mail"><i className="bi bi-envelope" /></a>
+          <button type="button" className="theme-toggle" onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}>
+            <i className={`bi ${theme === 'light' ? 'bi-moon' : 'bi-sun'}`} /> {theme === 'light' ? 'Sombre' : 'Clair'}
           </button>
-          <div className={`collapse navbar-collapse ${menuOpen ? 'show' : ''}`}>
-            <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-              <li className="nav-item"><a className="nav-link" href="#accueil" onClick={() => setMenuOpen(false)}>Accueil</a></li>
-              <li className="nav-item"><a className="nav-link" href="#projets" onClick={() => setMenuOpen(false)}>Projets</a></li>
-              <li className="nav-item"><a className="nav-link" href="#apropos" onClick={() => setMenuOpen(false)}>À propos</a></li>
-              <li className="nav-item ms-lg-3"><a className="btn btn-premium" href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
-            </ul>
-          </div>
+          <a className="floating-cv" href="/cv.pdf" download>Télécharger CV <i className="bi bi-download" /></a>
         </div>
       </nav>
 
       {/* HERO */}
-      <section id="accueil" className="hero-section">
-        <div className="container position-relative">
-          <div className="hero-content" data-reveal>
-            <div className="hero-nameplate">
-              <img src={content.settings.heroImage || hero} alt="Portrait de Wadoud" />
-              <span>Portfolio personnel · Wadoud</span>
-            </div>
-            <h1 className="hero-title">
-              DÉVELOPPEUR<br />WEB <span className="hero-italic">& mobile</span>
-            </h1>
-            <p className="hero-lead">Je conçois des sites et applications utiles, soignés et accessibles.</p>
-            <p className="hero-sub">Du premier croquis à la mise en ligne, je transforme les idées en expériences numériques.</p>
-            <div className="hero-actions">
-              <a href="#contact" className="btn btn-premium">Parlons de votre projet <i className="bi bi-arrow-up-right ms-2" /></a>
-              <a href="#projets" className="hero-text-link">Explorer mes projets <i className="bi bi-arrow-down-right ms-1" /></a>
-            </div>
+      <section id="accueil" className="showcase-hero">
+        <div data-reveal>
+          <h1 className="showcase-title">Wadoud</h1>
+          <p className="showcase-tagline"><TypewriterLoop phrases={heroPhrases} /></p>
+          <p className="showcase-sub">Je transforme vos idées en sites et applications web et mobiles, utiles et soignés.</p>
+          <div className="showcase-actions">
+            <a href="#contact" className="btn-dark-pill">Réserver un appel <i className="bi bi-arrow-up-right" /></a>
+            <a href="#projets" className="btn-light-pill">Explorer mes projets <i className="bi bi-arrow-right" /></a>
           </div>
-          <a className="hero-scroll" href="#projets"><span>Défiler pour découvrir</span><i className="bi bi-arrow-down" /></a>
         </div>
       </section>
 
@@ -518,48 +887,36 @@ function App() {
       </section>
 
       {/* PROJETS */}
-      <section id="projets" className="section-pad">
-        <div className="container">
-          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
-            <div>
-              <span className="section-label" data-reveal>Portfolio sélectionné</span>
-              <h2 className="section-title mb-0" data-reveal>Réalisations & concepts</h2>
-            </div>
-            <div className="d-flex gap-2" data-reveal>
-              <button className="btn btn-ghost btn-icon" onClick={() => navigateProject(-1)} aria-label="Précédent">
-                <i className="bi bi-arrow-left" />
-              </button>
-              <button className="btn btn-ghost btn-icon" onClick={() => navigateProject(1)} aria-label="Suivant">
-                <i className="bi bi-arrow-right" />
-              </button>
-            </div>
+      <section id="projets" className="showcase-projects">
+        <div className="showcase-projects-head" data-reveal>
+          <div>
+            <h2 className="showcase-h2">Projets</h2>
+            <p>Développement web & mobile</p>
           </div>
+          <div className="showcase-controls">
+            <button type="button" onClick={() => navigateProject(-1)} aria-label="Précédent"><i className="bi bi-arrow-left" /></button>
+            <button type="button" onClick={() => navigateProject(1)} aria-label="Suivant"><i className="bi bi-arrow-right" /></button>
+          </div>
+        </div>
 
-          <div className="project-viewport" ref={projectViewportRef} tabIndex="0">
-            <div className="project-track" ref={projectsTrackRef}>
-              {content.projects.map((project, index) => (
-                <article className="project-card" key={project.id} data-reveal>
-                  <div className="project-media">
-                    {project.image
-                      ? <img src={project.image} alt={project.name} />
-                      : <div className="project-empty-media" aria-label="Aucune image ajoutée"><i className="bi bi-image" /></div>}
-                    {project.type && <span className="project-badge">{project.type}</span>}
-                  </div>
-                  <div className="project-body">
-                    <span className="project-cat">{String(index + 1).padStart(2, '0')} — {project.category}</span>
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-                    {project.link ? (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link">
-                        Voir le projet <i className="bi bi-arrow-up-right" />
-                      </a>
-                    ) : (
-                      <span className="project-link disabled">Aperçu visuel</span>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
+        <div className="showcase-viewport" ref={projectViewportRef} tabIndex="0">
+          <div className="showcase-track" ref={projectsTrackRef}>
+            {content.projects.map((project) => (
+              <article className="showcase-card" key={project.id}>
+                <div className="showcase-card-media">
+                  {project.image
+                    ? <img src={project.image} alt={project.name} />
+                    : <div className="showcase-empty"><i className="bi bi-image" /></div>}
+                </div>
+                <div className="showcase-card-meta">
+                  <h3>{project.name}</h3>
+                  {project.link
+                    ? <a href={project.link} target="_blank" rel="noopener noreferrer">Voir le site <i className="bi bi-arrow-up-right" /></a>
+                    : <span className="showcase-muted">{project.type}</span>}
+                </div>
+                <p>{project.description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -745,7 +1102,7 @@ function App() {
               </form>
               <div className="text-center mt-4" data-reveal>
                 <a href="mailto:wadoudramanou5@gmail.com" className="mail-link">
-                  <i className="bi bi-envelope me-2" />Ecrivez-moi 
+                  <i className="bi bi-envelope me-2" />Ecrivez-moi
                 </a>
               </div>
             </div>
@@ -753,11 +1110,17 @@ function App() {
         </div>
       </section>
 
-      <footer className="footer-premium">
-        <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-          <span className="logo"><Logo settings={content.settings} /></span>
-          <p className="mb-0">© {new Date().getFullYear()} Wadoud.Dev — Tous droits réservés.</p>
+      <footer className="showcase-footer">
+        <nav className="showcase-footer-links" aria-label="Pied de page">
+          <a href="#apropos">À propos</a>
+          <a href="#projets">Projets</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div className="showcase-footer-icons">
+          <a href="mailto:wadoudramanou5@gmail.com" aria-label="E-mail"><i className="bi bi-envelope" /></a>
+          <a href="https://wa.me/0197249886" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i className="bi bi-whatsapp" /></a>
         </div>
+        <p>© {new Date().getFullYear()} Wadoud.Dev — Tous droits réservés.</p>
       </footer>
     </>
   );
